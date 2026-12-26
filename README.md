@@ -57,11 +57,18 @@ A hardened, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image o
 | Component | Resolved Version |
 | --- | --- |
 | Magic Wormhole | `0.25.0` |
-| Base OS | `Debian 13 (trixie-slim)` |
+| Python | `3.13.5` |
+| Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
+| Compressed size (per arch) | `amd64: 58.5 MB, arm64: 58.2 MB` |
 | Last verified build (UTC) | `2026-12-26` |
+| Published multi-arch digest | `dgcosenza/wormhole@sha256:e3085eaf43dd7b7528945a6ecdd2073f43184506029d5bf0b289b20f8b98bf87` |
+| GHCR mirror | `ghcr.io/dgcosenza/wormhole@sha256:e3085eaf43dd7b7528945a6ecdd2073f43184506029d5bf0b289b20f8b98bf87` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/wormhole@sha256:e3085eaf43dd7b7528945a6ecdd2073f43184506029d5bf0b289b20f8b98bf87` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (0 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (26 upstream-unfixed) |
+
+Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-113351`, `CVE-2026-115506`, `CVE-2026-117610`, `CVE-2026-118370`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-137992` (+16 more in CI artifacts).
 <!-- versions:end -->
 
 ---
