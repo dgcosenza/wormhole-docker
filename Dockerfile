@@ -39,7 +39,12 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*; \
     python3 -m venv /opt/wormhole; \
     /opt/wormhole/bin/pip install --no-cache-dir --upgrade pip setuptools wheel; \
-    if [ -n "${WORMHOLE_WHL_URL}" ] && [ -n "${WORMHOLE_WHL_SHA256}" ] && [[ "${WORMHOLE_WHL_URL}" == *"magic_wormhole-${WORMHOLE_VERSION}-"* ]]; then \
+    USE_WHL=false; \
+    case "${WORMHOLE_WHL_URL}" in \
+        *"magic_wormhole-${WORMHOLE_VERSION}-"*) \
+            if [ -n "${WORMHOLE_WHL_SHA256}" ]; then USE_WHL=true; fi ;; \
+    esac; \
+    if [ "${USE_WHL}" = "true" ]; then \
         WHL_FILE="/tmp/magic_wormhole-${WORMHOLE_VERSION}-py3-none-any.whl"; \
         curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL "${WORMHOLE_WHL_URL}" -o "${WHL_FILE}"; \
         printf '%s  %s\n' "${WORMHOLE_WHL_SHA256}" "${WHL_FILE}" | sha256sum -c -; \
