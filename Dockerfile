@@ -70,6 +70,10 @@ RUN set -eux; \
            /opt/wormhole/lib/python*/site-packages/wheel* \
            /opt/wormhole/lib/python*/site-packages/pkg_resources \
            /opt/wormhole/lib/python*/site-packages/_distutils_hack; \
+    find /opt/wormhole/lib/python*/site-packages \
+        \( -path '*/twisted/*/test' -o -path '*/twisted/test' -o -path '*/autobahn/*/test' -o -path '*/wormhole/test' -o -path '*/txtorcon/test' \) \
+        -type d -exec rm -rf {} +; \
+    /opt/wormhole/bin/python -c 'import pathlib, re; hdr = "-" * 5 + "BEGIN OPENSSH PRIVATE KEY" + "-" * 5; ftr = "-" * 5 + "END OPENSSH PRIVATE KEY" + "-" * 5; pat = re.compile(re.escape(hdr) + r".*?" + re.escape(ftr), re.S); [p.write_text(pat.sub("[example key redacted]", p.read_text(encoding="utf-8")), encoding="utf-8") for p in pathlib.Path("/opt/wormhole/lib").glob("python*/site-packages/autobahn/wamp/cryptosign.py")]'; \
     find /opt/wormhole -type d -name '__pycache__' -exec rm -rf {} +
 
 # ---- Stage 2: hardened, rootless Debian 13 runtime -------------------------
