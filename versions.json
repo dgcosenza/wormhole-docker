@@ -1,0 +1,28 @@
+{
+  "image": "dgcosenza/wormhole",
+  "upstream_name": "magic-wormhole/magic-wormhole",
+  "upstream_license": "MIT",
+  "packaging_license": "MIT",
+  "upstream_version": "0.25.0",
+  "changelog_version": "0.25.0",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "sizes_mb": {},
+  "signed": true,
+  "slsa_provenance": true,
+  "components": {
+    "Magic Wormhole": "0.25.0",
+    "Base OS": "Debian 13 (trixie-slim)"
+  },
+  "base_image": "debian:trixie-slim",
+  "base_digest": "sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
+  "debian_version": "13",
+  "build_date": "2026-12-26",
+  "built_at_utc": "",
+  "image_digest": "",
+  "ghcr_digest": "",
+  "fixable_critical_high": 0,
+  "unfixed_cves": []
+}

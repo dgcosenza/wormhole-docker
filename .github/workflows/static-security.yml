@@ -1,0 +1,23 @@
+name: Static Security
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-security:
+    name: Static Security
+    permissions:
+      contents: read
+    uses: dgcosenza/dgcosenza.github.io/.github/workflows/reusable-static-security.yml@ea679f6be45b4bfb2317fef73aeb14b29ba394b7

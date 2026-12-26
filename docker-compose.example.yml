@@ -1,0 +1,42 @@
+services:
+  wormhole-send:
+    image: dgcosenza/wormhole:latest
+    profiles: ["send"]
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=32m
+    volumes:
+      - ./data:/data:ro
+    environment:
+      TZ: UTC
+      WORMHOLE_RELAY_URL: "wss://relay.magic-wormhole.io/v1"
+      WORMHOLE_TRANSIT_HELPER: "tcp:transit.magic-wormhole.io:4001"
+      WORMHOLE_QR: "1"
+    stdin_open: true
+    tty: true
+    command: ["send", "/data/example.txt"]
+
+  wormhole-receive:
+    image: dgcosenza/wormhole:latest
+    profiles: ["receive"]
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=32m
+    volumes:
+      - ./data:/data
+    environment:
+      TZ: UTC
+      WORMHOLE_RELAY_URL: "wss://relay.magic-wormhole.io/v1"
+      WORMHOLE_TRANSIT_HELPER: "tcp:transit.magic-wormhole.io:4001"
+      WORMHOLE_ACCEPT_FILE: "0"
+    stdin_open: true
+    tty: true
+    command: ["receive"]
