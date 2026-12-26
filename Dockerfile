@@ -38,21 +38,18 @@ RUN set -eux; \
         python3-venv; \
     rm -rf /var/lib/apt/lists/*; \
     python3 -m venv /opt/wormhole; \
-    /opt/wormhole/bin/pip install --no-cache-dir --upgrade pip setuptools wheel; \
-    USE_WHL=false; \
+    PKG_SPEC="magic-wormhole==${WORMHOLE_VERSION}"; \
     case "${WORMHOLE_WHL_URL}" in \
         *"magic_wormhole-${WORMHOLE_VERSION}-"*) \
-            if [ -n "${WORMHOLE_WHL_SHA256}" ]; then USE_WHL=true; fi ;; \
+            if [ -n "${WORMHOLE_WHL_SHA256}" ]; then \
+                WHL_FILE="/tmp/magic_wormhole-${WORMHOLE_VERSION}-py3-none-any.whl"; \
+                curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL "${WORMHOLE_WHL_URL}" -o "${WHL_FILE}"; \
+                printf '%s  %s\n' "${WORMHOLE_WHL_SHA256}" "${WHL_FILE}" | sha256sum -c -; \
+                PKG_SPEC="${WHL_FILE}"; \
+            fi ;; \
     esac; \
-    if [ "${USE_WHL}" = "true" ]; then \
-        WHL_FILE="/tmp/magic_wormhole-${WORMHOLE_VERSION}-py3-none-any.whl"; \
-        curl --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 15 --max-time 120 -fsSL "${WORMHOLE_WHL_URL}" -o "${WHL_FILE}"; \
-        printf '%s  %s\n' "${WORMHOLE_WHL_SHA256}" "${WHL_FILE}" | sha256sum -c -; \
-        /opt/wormhole/bin/pip install --no-cache-dir "${WHL_FILE}"; \
-        rm -f "${WHL_FILE}"; \
-    else \
-        /opt/wormhole/bin/pip install --no-cache-dir "magic-wormhole==${WORMHOLE_VERSION}"; \
-    fi; \
+    /opt/wormhole/bin/pip install --no-cache-dir "${PKG_SPEC}"; \
+    rm -f "/tmp/magic_wormhole-${WORMHOLE_VERSION}-py3-none-any.whl"; \
     install -d /opt/notices; \
     LICENSE_FILE="$(find /opt/wormhole/lib -path '*magic_wormhole*.dist-info/*' -name 'LICENSE*' | head -n 1)"; \
     if [ -n "${LICENSE_FILE}" ]; then \
@@ -63,7 +60,7 @@ RUN set -eux; \
             -o /opt/notices/MAGIC-WORMHOLE-LICENSE; \
         chmod 0644 /opt/notices/MAGIC-WORMHOLE-LICENSE; \
     fi; \
-    /opt/wormhole/bin/pip uninstall -y pip setuptools wheel; \
+    /opt/wormhole/bin/pip uninstall -y pip || true; \
     rm -rf /opt/wormhole/bin/pip* \
            /opt/wormhole/lib/python*/site-packages/pip* \
            /opt/wormhole/lib/python*/site-packages/setuptools* \
