@@ -62,10 +62,10 @@ A hardened, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image o
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 58.5 MB, arm64: 58.2 MB` |
-| Last verified build (UTC) | `2026-12-29` |
-| Published multi-arch digest | `dgcosenza/wormhole@sha256:c0079065554123ee21f735b07f06d70bc2026c3a6f3d86043609fb739232a140` |
-| GHCR mirror | `ghcr.io/dgcosenza/wormhole@sha256:c0079065554123ee21f735b07f06d70bc2026c3a6f3d86043609fb739232a140` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/wormhole@sha256:c0079065554123ee21f735b07f06d70bc2026c3a6f3d86043609fb739232a140` |
+| Last verified build (UTC) | `2026-12-30` |
+| Published multi-arch digest | `dgcosenza/wormhole@sha256:1c579b850a09e7fedf20f14e3c389f19ae19e4185d31247bc4f6ddf1d54fd713` |
+| GHCR mirror | `ghcr.io/dgcosenza/wormhole@sha256:1c579b850a09e7fedf20f14e3c389f19ae19e4185d31247bc4f6ddf1d54fd713` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/wormhole@sha256:1c579b850a09e7fedf20f14e3c389f19ae19e4185d31247bc4f6ddf1d54fd713` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (26 upstream-unfixed) |
 
