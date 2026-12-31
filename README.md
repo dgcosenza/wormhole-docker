@@ -62,14 +62,14 @@ A hardened, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image o
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Compressed size (per arch) | `amd64: 58.5 MB, arm64: 58.2 MB` |
-| Last verified build (UTC) | `2026-12-30` |
-| Published multi-arch digest | `dgcosenza/wormhole@sha256:1c579b850a09e7fedf20f14e3c389f19ae19e4185d31247bc4f6ddf1d54fd713` |
-| GHCR mirror | `ghcr.io/dgcosenza/wormhole@sha256:1c579b850a09e7fedf20f14e3c389f19ae19e4185d31247bc4f6ddf1d54fd713` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/wormhole@sha256:1c579b850a09e7fedf20f14e3c389f19ae19e4185d31247bc4f6ddf1d54fd713` |
+| Last verified build (UTC) | `2026-12-31` |
+| Published multi-arch digest | `dgcosenza/wormhole@sha256:b5109a3f9f35a0cf4a7ef527165a50ec15b2a440e8b3ebdb3194a948bc97d648` |
+| GHCR mirror | `ghcr.io/dgcosenza/wormhole@sha256:b5109a3f9f35a0cf4a7ef527165a50ec15b2a440e8b3ebdb3194a948bc97d648` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/wormhole@sha256:b5109a3f9f35a0cf4a7ef527165a50ec15b2a440e8b3ebdb3194a948bc97d648` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (26 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (27 upstream-unfixed) |
 
-Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-113351`, `CVE-2026-115506`, `CVE-2026-117610`, `CVE-2026-118370`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-137992` (+16 more in CI artifacts).
+Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-113351`, `CVE-2026-115506`, `CVE-2026-117610`, `CVE-2026-118370`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-137992` (+17 more in CI artifacts).
 <!-- versions:end -->
 
 ---

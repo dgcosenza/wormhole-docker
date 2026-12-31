@@ -4,6 +4,15 @@ All notable changes to `dgcosenza/wormhole` are documented in this file.
 
 Maintained by **Daniel G. Cosenza from FNX Labs**.
 
+## [0.25.0] - 2026-12-31
+
+### Automated Daily Build
+- Verified components: Magic Wormhole `0.25.0`, Python `3.13.5`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: refreshed base OS, dependencies, and supply-chain attestations.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (27 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/wormhole@sha256:b5109a3f9f35a0cf4a7ef527165a50ec15b2a440e8b3ebdb3194a948bc97d648` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
 ## [0.25.0] - 2026-12-30
 
 ### Automated Daily Build
