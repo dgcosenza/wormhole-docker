@@ -31,6 +31,8 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (Cloud, Docs & Files):** End-to-end PAKE-encrypted peer-to-peer CLI utility (Magic Wormhole) for sending files, directories, and text safely between machines using a short one-time passphrase.
+
 A hardened, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image of [Magic Wormhole](https://github.com/magic-wormhole/magic-wormhole) (`wormhole send` / `wormhole receive`) for end-to-end PAKE-encrypted file, directory, and text transfers between machines using short human-pronounceable codes. Built in a multi-stage isolated Python virtualenv with build compilers, headers, `pip`, `setuptools`, and `wheel` stripped from the runtime image. Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/wormhole`](https://hub.docker.com/r/dgcosenza/wormhole)
